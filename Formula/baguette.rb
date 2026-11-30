@@ -34,11 +34,11 @@ end
 class Baguette < Formula
   desc "Headless iOS Simulator manager + host-side input injection for iOS 26"
   homepage "https://github.com/tddworks/baguette"
-  version "v0.5.3"
+  version "v0.5.4"
   license "Apache-2.0"
 
-  url "https://github.com/tddworks/baguette/releases/download/v0.5.3/baguette_v0.5.3_macOS_arm64.tar.gz"
-  sha256 "2197e3569a6aedde32cc5cff448bcb4d650b9e7f318d8536b04c5e63f91a1fc6"
+  url "https://github.com/tddworks/baguette/releases/download/v0.5.4/baguette_v0.5.4_macOS_arm64.tar.gz"
+  sha256 "6cc0d4f5dee42caedb9b1be05930ff866d02e726e845dddd16c0a0e414076df1"
 
   depends_on :macos
   depends_on "libimobiledevice"
