@@ -34,11 +34,11 @@ end
 class Baguette < Formula
   desc "Headless iOS Simulator manager + host-side input injection for iOS 26"
   homepage "https://github.com/tddworks/baguette"
-  version "v0.5.6"
+  version "v0.5.7"
   license "Apache-2.0"
 
-  url "https://github.com/tddworks/baguette/releases/download/v0.5.6/baguette_v0.5.6_macOS_arm64.tar.gz"
-  sha256 "ae1993dff64d2e792ec804cf9c02b0742acc35f4484eb83fee27196b3fa51a46"
+  url "https://github.com/tddworks/baguette/releases/download/v0.5.7/baguette_v0.5.7_macOS_arm64.tar.gz"
+  sha256 "3408d53cd771f3ef9567ef9f63617f53552b95e02fdf2479a5cb6f262f010798"
 
   depends_on :macos
   depends_on "libimobiledevice"
@@ -46,12 +46,15 @@ class Baguette < Formula
   depends_on xcode: ["26.0", :build]
 
   def install
-    # Binary and its SPM resource bundle must sit side-by-side at
-    # runtime — WebRoot resolves the bundle via dladdr from the
-    # executable's directory. Install both into libexec and symlink
-    # the binary into bin.
+    # Binary, its SPM resource bundle, and any back-deployed Swift
+    # compatibility dylibs (e.g. libswiftCompatibilitySpan.dylib on
+    # macOS 15) must sit side-by-side at runtime — WebRoot resolves
+    # the bundle via dladdr from the executable's directory, and dyld
+    # resolves @rpath dylibs via @loader_path. Install all of them into
+    # libexec and symlink the binary into bin.
     libexec.install "Baguette" => "baguette"
     libexec.install "Baguette_Baguette.bundle"
+    libexec.install Dir["*.dylib"]
     bin.install_symlink libexec/"baguette"
   end
 
