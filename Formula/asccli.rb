@@ -4,23 +4,23 @@
 class Asccli < Formula
   desc "App Store Connect CLI — manage apps, versions, and screenshots from your terminal"
   homepage "https://github.com/tddworks/asc-cli"
-  version "v0.19.3"
+  version "v0.19.4"
   license "Apache-2.0"
 
   on_arm do
-    url "https://github.com/tddworks/asc-cli/releases/download/v0.19.3/asc_v0.19.3_macOS_arm64"
-    sha256 "2976f27664b317231ed346d63e626c5f59a03b484c442a69e5954bdcd6f8090b"
+    url "https://github.com/tddworks/asc-cli/releases/download/v0.19.4/asc_v0.19.4_macOS_arm64"
+    sha256 "db6d373373bcbb900a7d0df7f6174ec0a20970a9126f669fb2c23efad7fd7d36"
   end
 
   on_intel do
-    url "https://github.com/tddworks/asc-cli/releases/download/v0.19.3/asc_v0.19.3_macOS_x86_64"
-    sha256 "29940a48e7bb05bde1dfa5e1bac21332e1c235d7558c4aa71eaffbed60547dbc"
+    url "https://github.com/tddworks/asc-cli/releases/download/v0.19.4/asc_v0.19.4_macOS_x86_64"
+    sha256 "1c91ea377be1053e67692cf8919571391c7fd8e2a01bac83400b6c8947b0b0b4"
   end
 
   depends_on :macos
 
   def install
-    binary = Hardware::CPU.arm? ? "asc_v0.19.3_macOS_arm64" : "asc_v0.19.3_macOS_x86_64"
+    binary = Hardware::CPU.arm? ? "asc_v0.19.4_macOS_arm64" : "asc_v0.19.4_macOS_x86_64"
     bin.install binary => "asc"
   end
 
